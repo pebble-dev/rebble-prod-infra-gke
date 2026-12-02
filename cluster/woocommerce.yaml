@@ -1,0 +1,153 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: woocommerce
+  labels:
+    app: woocommerce
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: woocommerce
+  template:
+    metadata:
+      labels:
+        app: woocommerce
+    spec:
+      volumes:
+        - name: woocommerce-vol
+          persistentVolumeClaim:
+            claimName: woocommerce
+      containers:
+        - name: woocommerce
+          image: wordpress:6.8-apache
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - mountPath: "/var/www/html/wp-content"
+              name: woocommerce-vol
+          env:
+            - name: WORDPRESS_DB_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: woocommerce-db
+                  key: host
+            - name: WORDPRESS_DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: woocommerce-db
+                  key: username
+            - name: WORDPRESS_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: woocommerce-db
+                  key: password
+            - name: WORDPRESS_DB_NAME
+              value: "woocommerce"
+            - name: WORDPRESS_AUTH_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: woocommerce-keys
+                  key: auth-key
+            - name: WORDPRESS_SECURE_AUTH_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: woocommerce-keys
+                  key: secure-auth-key
+            - name: WORDPRESS_LOGGED_IN_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: woocommerce-keys
+                  key: logged-in-key
+            - name: WORDPRESS_NONCE_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: woocommerce-keys
+                  key: nonce-key
+            - name: WORDPRESS_AUTH_SALT
+              valueFrom:
+                secretKeyRef:
+                  name: woocommerce-keys
+                  key: auth-salt
+            - name: WORDPRESS_SECURE_AUTH_SALT
+              valueFrom:
+                secretKeyRef:
+                  name: woocommerce-keys
+                  key: secure-auth-salt
+            - name: WORDPRESS_LOGGED_IN_SALT
+              valueFrom:
+                secretKeyRef:
+                  name: woocommerce-keys
+                  key: logged-in-salt
+            - name: WORDPRESS_NONCE_SALT
+              valueFrom:
+                secretKeyRef:
+                  name: woocommerce-keys
+                  key: nonce-salt
+            # TLS terminates at the GCE load balancer; tell WordPress the
+            # original request was HTTPS so generated links are correct.
+            - name: WORDPRESS_CONFIG_EXTRA
+              value: |
+                if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') {
+                    $_SERVER['HTTPS'] = 'on';
+                }
+                define('WP_HOME', 'https://shop.rebble.io');
+                define('WP_SITEURL', 'https://shop.rebble.io');
+
+          resources:
+            limits:
+              cpu: 500m
+              memory: 768Mi
+            requests:
+              cpu: 100m
+              memory: 256Mi
+
+          readinessProbe:
+            httpGet:
+              path: /wp-login.php
+              port: 80
+            initialDelaySeconds: 60
+            periodSeconds: 20
+            timeoutSeconds: 5
+
+          livenessProbe:
+            httpGet:
+              path: /wp-login.php
+              port: 80
+            initialDelaySeconds: 120
+            periodSeconds: 30
+            timeoutSeconds: 5
+
+---
+apiVersion: cloud.google.com/v1
+kind: BackendConfig
+metadata:
+  name: woocommerce-backend-config
+spec:
+  timeoutSec: 120
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: woocommerce
+  annotations:
+    cloud.google.com/backend-config: '{"ports": {"80": "woocommerce-backend-config"}}'
+spec:
+  selector:
+    app: woocommerce
+  type: NodePort
+  ports:
+    - protocol: TCP
+      port: 80
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: woocommerce
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: standard-rwo
