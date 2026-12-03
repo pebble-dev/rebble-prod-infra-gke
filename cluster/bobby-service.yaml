@@ -17,7 +17,7 @@ spec:
       serviceAccountName: bobby-sa
       containers:
         - name: bobby
-          image: ghcr.io/pebble-dev/bobby-assistant:g142d92b
+          image: ghcr.io/pebble-dev/bobby-assistant:g85b92fd
           ports:
             - containerPort: 8080
           env:
