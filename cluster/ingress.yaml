@@ -255,3 +255,13 @@ spec:
                 number: 80
           path: /
           pathType: Prefix
+    - host: shop.rebble.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: woocommerce
+              port:
+                number: 80
+          path: /
+          pathType: Prefix
