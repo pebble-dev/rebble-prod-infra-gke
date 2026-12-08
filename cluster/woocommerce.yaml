@@ -91,6 +91,9 @@ spec:
                 if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') {
                     $_SERVER['HTTPS'] = 'on';
                 }
+                if (empty($_SERVER['HTTP_HOST']) || filter_var($_SERVER['HTTP_HOST'], FILTER_VALIDATE_IP)) {
+                    $_SERVER['HTTP_HOST'] = 'shop.rebble.io';
+                }
                 define('WP_HOME', 'https://shop.rebble.io');
                 define('WP_SITEURL', 'https://shop.rebble.io');
 
