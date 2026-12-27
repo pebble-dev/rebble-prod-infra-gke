@@ -59,6 +59,10 @@ spec:
               secretKeyRef:
                 name: oauth-google
                 key: secret
+          - name: OTEL_SERVICE_NAME
+            value: "auth"
+          - name: OTEL_EXPORTER_OTLP_PROTOCOL
+            value: "http/protobuf"
           - name: OTEL_EXPORTER_OTLP_ENDPOINT
             valueFrom:
               secretKeyRef:
