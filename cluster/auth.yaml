@@ -136,10 +136,10 @@ spec:
           resources:
             limits:
               cpu: 200m
-              memory: 192Mi
+              memory: 256Mi
             requests:
               cpu: 100m
-              memory: 192Mi
+              memory: 256Mi
           readinessProbe:
             httpGet:
               path: /heartbeat
