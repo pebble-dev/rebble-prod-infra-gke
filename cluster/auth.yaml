@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: auth
-          image: gcr.io/pebble-rebirth/auth:g8093818
+          image: gcr.io/pebble-rebirth/auth:g04a80c5
           ports:
             - containerPort: 8080
           env:
@@ -59,11 +59,16 @@ spec:
               secretKeyRef:
                 name: oauth-google
                 key: secret
-          - name: HONEYCOMB_KEY
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
             valueFrom:
               secretKeyRef:
-                name: honeycomb
-                key: key
+                name: observability
+                key: endpoint
+          - name: OTEL_EXPORTER_OTLP_HEADERS
+            valueFrom:
+              secretKeyRef:
+                name: observability
+                key: headers
           - name: PEBBLE_CONSUMER_KEY
             valueFrom:
               secretKeyRef:
