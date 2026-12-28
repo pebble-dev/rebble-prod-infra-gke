@@ -96,7 +96,7 @@ spec:
             - name: DISCOURSE_SHOWCASE_TOPIC_ID
               value: "3"
             - name: O11Y_SHOULD_USE_W3C_TRACE_HEADERS
-              value: true
+              value: "true"
           resources:
             limits:
               cpu: 200m
