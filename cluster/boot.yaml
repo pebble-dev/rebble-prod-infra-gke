@@ -70,6 +70,8 @@ spec:
               value: https://weather.rebble.io
             - name: WS_PROXY_URL
               value: wss://dev-ws-proxy.rebble.io/device
+            - name: O11Y_SHOULD_USE_W3C_TRACE_HEADERS
+              value: "true"
           resources:
             limits:
               cpu: 100m
