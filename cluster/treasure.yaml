@@ -40,6 +40,8 @@ spec:
                   key: key
             - name: GOOGLE_APPLICATION_CREDENTIALS
               value: "/var/run/secret/cloud.google.com/svc-analytics.json"
+            - name: O11Y_SHOULD_USE_W3C_TRACE_HEADERS
+              value: "true"
           volumeMounts:
             - name: "svc-analytics-key"
               mountPath: "/var/run/secret/cloud.google.com"

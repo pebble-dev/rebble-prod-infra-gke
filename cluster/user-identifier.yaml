@@ -44,6 +44,8 @@ spec:
                 key: key
           - name: HONEYCOMB_DATASET
             value: rws
+          - name: O11Y_SHOULD_USE_W3C_TRACE_HEADERS
+            value: "true"
           resources:
             limits:
               cpu: 100m

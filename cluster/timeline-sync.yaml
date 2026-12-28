@@ -45,6 +45,8 @@ spec:
                 key: key
           - name: SERVER_NAME
             value: timeline-sync.rebble.io
+          - name: O11Y_SHOULD_USE_W3C_TRACE_HEADERS
+            value: "true"
           resources:
             # timeline-sync needs surprising amounts of CPU due to the spikes on the minute,
             # which get smoothed out by GCP resource usage graphs.

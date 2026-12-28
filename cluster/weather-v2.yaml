@@ -42,6 +42,8 @@ spec:
                 key: key
           - name: SERVER_NAME
             value: weather-v2.rebble.io
+          - name: O11Y_SHOULD_USE_W3C_TRACE_HEADERS
+            value: "true"
           resources:
             limits:
               cpu: 100m
