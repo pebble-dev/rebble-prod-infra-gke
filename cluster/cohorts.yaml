@@ -63,6 +63,8 @@ spec:
                 secretKeyRef:
                   name: cohorts-db
                   key: url
+            - name: O11Y_SHOULD_USE_W3C_TRACE_HEADERS
+              value: "true"
           resources:
             limits:
               cpu: 150m

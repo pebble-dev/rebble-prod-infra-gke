@@ -35,6 +35,8 @@ spec:
                 secretKeyRef:
                   name: secret-key
                   key: key
+            - name: O11Y_SHOULD_USE_W3C_TRACE_HEADERS
+              value: "true"
           resources:
             limits:
               cpu: 300m
