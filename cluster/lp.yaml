@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: lp
-          image: gcr.io/pebble-rebirth/lp:gb0fe92b
+          image: gcr.io/pebble-rebirth/lp:g5ee995b
           ports:
             - containerPort: 8080
           env:
