@@ -38,20 +38,20 @@ spec:
                   key: key
             - name: O11Y_SHOULD_USE_W3C_TRACE_HEADERS
               value: "true"
-          - name: OTEL_SERVICE_NAME
-            value: "language"
-          - name: OTEL_EXPORTER_OTLP_PROTOCOL
-            value: "http/protobuf"
-          - name: OTEL_EXPORTER_OTLP_ENDPOINT
-            valueFrom:
-              secretKeyRef:
-                name: observability
-                key: endpoint
-          - name: OTEL_EXPORTER_OTLP_HEADERS
-            valueFrom:
-              secretKeyRef:
-                name: observability
-                key: headers
+            - name: OTEL_SERVICE_NAME
+              value: "language"
+            - name: OTEL_EXPORTER_OTLP_PROTOCOL
+              value: "http/protobuf"
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              valueFrom:
+                secretKeyRef:
+                  name: observability
+                  key: endpoint
+            - name: OTEL_EXPORTER_OTLP_HEADERS
+              valueFrom:
+                secretKeyRef:
+                  name: observability
+                  key: headers
           resources:
             limits:
               cpu: 150m
