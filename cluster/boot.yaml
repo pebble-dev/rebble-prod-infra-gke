@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: boot
-          image: gcr.io/pebble-rebirth/boot:ge6ccfb9
+          image: gcr.io/pebble-rebirth/boot:g765e9f4
           ports:
             - containerPort: 8080
           env:
@@ -41,20 +41,20 @@ spec:
                 secretKeyRef:
                   name: honeycomb
                   key: key
-            - name: OTEL_SERVICE_NAME
-              value: "boot"
-            - name: OTEL_EXPORTER_OTLP_PROTOCOL
-              value: "http/protobuf"
-            - name: OTEL_EXPORTER_OTLP_ENDPOINT
-              valueFrom:
-                secretKeyRef:
-                  name: observability
-                  key: endpoint
-            - name: OTEL_EXPORTER_OTLP_HEADERS
-              valueFrom:
-                secretKeyRef:
-                  name: observability
-                  key: headers
+          - name: OTEL_SERVICE_NAME
+            value: "boot"
+          - name: OTEL_EXPORTER_OTLP_PROTOCOL
+            value: "http/protobuf"
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
+            valueFrom:
+              secretKeyRef:
+                name: observability
+                key: endpoint
+          - name: OTEL_EXPORTER_OTLP_HEADERS
+            valueFrom:
+              secretKeyRef:
+                name: observability
+                key: headers
             - name: LANGUAGE_PACK_URL
               value: https://lp.rebble.io
             - name: REBBLE_ACCOUNT_URL
