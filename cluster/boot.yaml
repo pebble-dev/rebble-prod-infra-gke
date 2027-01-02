@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: boot
-          image: gcr.io/pebble-rebirth/boot:gdb25008
+          image: gcr.io/pebble-rebirth/boot:g16e2676
           ports:
             - containerPort: 8080
           env:
@@ -36,25 +36,16 @@ spec:
               value: https://cohorts.rebble.io
             - name: DOMAIN_ROOT
               value: rebble.io
-            - name: HONEYCOMB_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: honeycomb
-                  key: key
             - name: OTEL_SERVICE_NAME
               value: "boot"
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "gcp.project_id=pebble-rebirth"
             - name: OTEL_EXPORTER_OTLP_PROTOCOL
-              value: "http/protobuf"
+              value: "grpc"
             - name: OTEL_EXPORTER_OTLP_ENDPOINT
-              valueFrom:
-                secretKeyRef:
-                  name: observability
-                  key: endpoint
-            - name: OTEL_EXPORTER_OTLP_HEADERS
-              valueFrom:
-                secretKeyRef:
-                  name: observability
-                  key: headers
+              value: "https://telemetry.googleapis.com"
+            - name: OTEL_USE_GOOGLE_AUTH
+              value: "yes"
             - name: LANGUAGE_PACK_URL
               value: https://lp.rebble.io
             - name: REBBLE_ACCOUNT_URL
