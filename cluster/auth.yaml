@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: auth
-          image: gcr.io/pebble-rebirth/auth:g459bc58
+          image: gcr.io/pebble-rebirth/auth:g715b288
           ports:
             - containerPort: 8080
           env:
