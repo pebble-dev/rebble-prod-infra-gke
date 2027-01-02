@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: boot
-          image: gcr.io/pebble-rebirth/boot:g329cc95
+          image: gcr.io/pebble-rebirth/boot:g5a38175
           ports:
             - containerPort: 8080
           env:
