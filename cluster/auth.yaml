@@ -61,18 +61,14 @@ spec:
                 key: secret
           - name: OTEL_SERVICE_NAME
             value: "auth"
+          - name: OTEL_RESOURCE_ATTRIBUTES
+            value: "gcp.project_id=pebble-rebirth"
           - name: OTEL_EXPORTER_OTLP_PROTOCOL
-            value: "http/protobuf"
+            value: "grpc"
           - name: OTEL_EXPORTER_OTLP_ENDPOINT
-            valueFrom:
-              secretKeyRef:
-                name: observability
-                key: endpoint
-          - name: OTEL_EXPORTER_OTLP_HEADERS
-            valueFrom:
-              secretKeyRef:
-                name: observability
-                key: headers
+            value: "https://telemetry.googleapis.com"
+          - name: OTEL_USE_GOOGLE_AUTH
+            value: "yes"
           - name: PEBBLE_CONSUMER_KEY
             valueFrom:
               secretKeyRef:
